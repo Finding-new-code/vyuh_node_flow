@@ -20,6 +20,7 @@ import 'examples/advanced/viewer.dart';
 import 'examples/advanced/workbench.dart';
 // Basics examples
 import 'examples/basics/callbacks.dart';
+import 'examples/basics/connection_colors.dart';
 import 'examples/basics/controlling_nodes.dart';
 import 'examples/basics/dynamic_ports.dart';
 import 'examples/basics/minimap.dart';
@@ -100,6 +101,14 @@ class ExampleRegistry {
               'Real-time event logging for all node, connection, and annotation lifecycle events',
           icon: Icons.monitor_heart,
           builder: (_) => const CallbacksExample(),
+        ),
+        Example(
+          id: 'connection-colors',
+          title: 'Connection Colors',
+          description:
+              'Customize connection colors individually with reactive updates',
+          icon: Icons.color_lens,
+          builder: (_) => const ConnectionColorsExample(),
         ),
       ],
     ),

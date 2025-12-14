@@ -180,9 +180,12 @@ class ConnectionPainter {
 
     // Configure paint for the connection line using cached path
     // Apply style overrides if provided, otherwise use theme values
+    // Precedence: Style Override > Connection Property > Theme
     final effectiveColor = isSelected
-        ? (styleOverrides?.selectedColor ?? connectionTheme.selectedColor)
-        : (styleOverrides?.color ?? connectionTheme.color);
+        ? (styleOverrides?.selectedColor ??
+            connection.selectedColor ??
+            connectionTheme.selectedColor)
+        : (styleOverrides?.color ?? connection.color ?? connectionTheme.color);
     final effectiveStrokeWidth = isSelected
         ? (styleOverrides?.selectedStrokeWidth ??
               connectionTheme.selectedStrokeWidth)

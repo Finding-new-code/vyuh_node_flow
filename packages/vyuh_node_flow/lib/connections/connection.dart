@@ -104,13 +104,17 @@ class Connection {
     this.endGap,
     ConnectionEffect? animationEffect,
     List<Offset>? controlPoints,
+    Color? color,
+    Color? selectedColor,
   }) : _animated = Observable(animated),
        _selected = Observable(selected),
        _startLabel = Observable(startLabel),
        _label = Observable(label),
        _endLabel = Observable(endLabel),
        _animationEffect = Observable(animationEffect),
-       _controlPoints = ObservableList.of(controlPoints ?? []);
+       _controlPoints = ObservableList.of(controlPoints ?? []),
+       _color = Observable(color),
+       _selectedColor = Observable(selectedColor);
 
   /// Unique identifier for this connection.
   final String id;
@@ -134,6 +138,8 @@ class Connection {
   final Observable<ConnectionLabel?> _endLabel;
   final Observable<ConnectionEffect?> _animationEffect;
   final ObservableList<Offset> _controlPoints;
+  final Observable<Color?> _color;
+  final Observable<Color?> _selectedColor;
 
   /// Optional arbitrary data to attach to the connection.
   ///
@@ -266,6 +272,25 @@ class Connection {
       _controlPoints.addAll(value);
     });
   }
+
+  /// The color of the connection when not selected.
+  ///
+  /// If null, the theme's connection color will be used.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Color? get color => _color.value;
+
+  /// Sets the color of the connection when not selected.
+  set color(Color? value) => runInAction(() => _color.value = value);
+
+  /// The color of the connection when selected.
+  ///
+  /// If null, the theme's selected color will be used.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Color? get selectedColor => _selectedColor.value;
+
+  /// Sets the color of the connection when selected.
+  set selectedColor(Color? value) =>
+      runInAction(() => _selectedColor.value = value);
 
   /// The list of all non-null labels displayed along the connection path.
   ///
@@ -404,6 +429,17 @@ class Connection {
         ),
       );
     }
+    // Initialize colors from JSON (stored as hex strings)
+    if (json['color'] != null) {
+      connection._color.value = Color(
+        int.parse((json['color'] as String).replaceFirst('#', '0x')),
+      );
+    }
+    if (json['selectedColor'] != null) {
+      connection._selectedColor.value = Color(
+        int.parse((json['selectedColor'] as String).replaceFirst('#', '0x')),
+      );
+    }
     return connection;
   }
 
@@ -428,6 +464,15 @@ class Connection {
       json['controlPoints'] = _controlPoints
           .map((offset) => {'dx': offset.dx, 'dy': offset.dy})
           .toList();
+    }
+    // Include colors in JSON as hex strings
+    if (_color.value != null) {
+      json['color'] =
+          '#${_color.value!.value.toRadixString(16).padLeft(8, '0').toUpperCase()}';
+    }
+    if (_selectedColor.value != null) {
+      json['selectedColor'] =
+          '#${_selectedColor.value!.value.toRadixString(16).padLeft(8, '0').toUpperCase()}';
     }
     return json;
   }

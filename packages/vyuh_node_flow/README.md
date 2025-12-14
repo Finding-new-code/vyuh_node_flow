@@ -2950,6 +2950,8 @@ class ProcessViewer extends StatelessWidget {
 | `endLabel`        | ConnectionLabel?    | End label (anchor 1.0)                           |
 | `style`           | ConnectionStyle?    | Override connection style                        |
 | `animationEffect` | ConnectionEffect?   | Override animation effect                        |
+| `color`           | Color?              | Override base color (when not selected)          |
+| `selectedColor`   | Color?              | Override selected color                          |
 | `startPoint`      | ConnectionEndPoint? | Override start endpoint                          |
 | `endPoint`        | ConnectionEndPoint? | Override end endpoint                            |
 | `startGap`        | double?             | Gap at source port (falls back to theme)         |
